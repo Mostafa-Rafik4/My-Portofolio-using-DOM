@@ -50,6 +50,16 @@ themeButton.addEventListener("click",function(){
     }
 
 })
+
+
+let closeBtn=document.getElementById("close-settings")
+closeBtn.addEventListener("click",function(){
+ //   closeBtn.classList.toggle("rightShift")
+    settingsBtn.classList.toggle("rightShift")
+     document.getElementById("settings-sidebar").classList.toggle("translate-x-full")
+})
+
+
 let settingsBtn=document.getElementById("settings-toggle")
 settingsBtn.addEventListener("click",function(){
     document.getElementById("settings-sidebar").classList.toggle("translate-x-full")
@@ -106,3 +116,76 @@ document.getElementById("scroll-to-top").style.display="block"
       document.getElementById("scroll-to-top").style.display="none"  
     }
 }
+
+const colorBtns=document.querySelectorAll("#theme-colors-grid button")
+colorBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+        let primary=btn.dataset.primary
+        let secondary=btn.dataset.secondary
+        let accent=btn.dataset.accent
+        console.log(accent,secondary,primary)
+        document.documentElement.style.setProperty('--color-primary',primary)
+        document.documentElement.style.setProperty('--color-secondary',secondary)
+        document.documentElement.style.setProperty('--color-accent',accent)
+        localStorage.setItem("primary",primary)
+        localStorage.setItem("secondary",secondary)
+        localStorage.setItem("accent",accent)
+    colorBtns.forEach(function(b){
+        b.classList.remove("active-color")
+    })
+    btn.classList.add("active-color")
+    })
+  
+    
+const primarySaved=localStorage.getItem("primary")
+const secondarySaved=localStorage.getItem("secondary")
+const accentSaved=localStorage.getItem("accent")
+
+if(accentSaved&&secondarySaved&&primarySaved){
+    document.documentElement.style.setProperty("--color-primary",primarySaved)
+     document.documentElement.style.setProperty("--color-secondary",secondarySaved)
+      document.documentElement.style.setProperty("--color-accent",accentSaved)
+      colorBtns.forEach(function(b){
+        if(b.dataset.primary==primarySaved)
+        {
+            b.classList.add("active-color")
+        }
+        else{
+             b.classList.add("active-color")
+        }
+      })
+}
+
+
+
+})
+let fontTajwal=document.getElementById("font-tajwal")
+
+let resetBtn=document.getElementById("reset-settings")
+resetBtn.addEventListener("click",function(){
+    document.body.classList.remove("font-cairo","font-tajawal","font-alexandria")
+    document.body.classList.add("font-tajawal")
+    console.log("as")
+    fontBtn.forEach(function(b){
+        b.classList.remove("active")
+    })
+    fontTajwal.classList.add("active")
+   
+    localStorage.removeItem("savedFont")
+    localStorage.removeItem("theme")
+
+    
+    localStorage.removeItem("primary")
+    localStorage.removeItem("secondary")
+    localStorage.removeItem("accent")
+
+   
+    document.documentElement.style.removeProperty('--color-primary')
+    document.documentElement.style.removeProperty('--color-secondary')
+    document.documentElement.style.removeProperty('--color-accent')
+
+   
+    colorBtns.forEach(function(b){
+        b.classList.remove("active-color")
+    })
+})
